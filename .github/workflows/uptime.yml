@@ -1,0 +1,28 @@
+name: Rock uptime check
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sites
+        env:
+          WEBHOOK_URL: https://api2.cursor.sh/automations/webhook/b6beff8d-1851-50bd-9984-2e14fb90938c
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+        run: bash scripts/check.sh
+      - name: Commit status and history
+        run: |
+          git config user.name "rock-uptime-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status history
+          git diff --cached --quiet || git commit -m "uptime: $(date -u +%FT%TZ)"
+          git pull --rebase --quiet && git push --quiet
