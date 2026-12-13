@@ -6,7 +6,7 @@ mkdir -p status history
 while IFS=, read -r site url; do
   [ -z "$site" ] && continue
   now=$(date -u +%FT%TZ)
-  read -r code secs < <(curl -sS -o /dev/null -L --max-time 30 -w '%{http_code} %{time_total}' "$url" 2>/dev/null || echo "000 30")
+  out=$(curl -s -o /dev/null -L --max-time 30 -w '%{http_code} %{time_total}' "$url" 2>/dev/null); read -r code secs <<< "$out"; secs=${secs:-30}
   code=${code:-000}
   if [[ "$code" =~ ^[23][0-9][0-9]$ ]]; then st=up; else st=down; fi
   prev=$(jq -r '.status // "unknown"' "status/$site.json" 2>/dev/null || echo unknown)
