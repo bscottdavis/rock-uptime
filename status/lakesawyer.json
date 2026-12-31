@@ -1,8 +1,8 @@
 {
   "site": "lakesawyer",
   "url": "https://rock.lakesawyerchurch.org",
-  "status": "down",
-  "http_code": 0,
-  "response_s": 30.002979,
-  "checked": "2026-12-31T18:12:05Z"
+  "status": "up",
+  "http_code": 200,
+  "response_s": 0.190413,
+  "checked": "2026-12-31T23:42:05Z"
 }
